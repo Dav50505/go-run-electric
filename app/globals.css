@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+:root {
+  --background: #f5f3ee;
+  --foreground: #1c1f14;
+  --color-brand-green: #4a5e1a;
+  --color-brand-lime: #8ab41c;
+  --color-brand-dark: #1c1f14;
+  --color-brand-light: #f5f3ee;
+  --color-brand-muted: #6b7355;
+  --navbar-height: 64px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-green: var(--color-brand-green);
+  --color-brand-lime: var(--color-brand-lime);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-light: var(--color-brand-light);
+  --color-brand-muted: var(--color-brand-muted);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-duration-fast: 220ms;
+  --motion-duration-base: 600ms;
+  --motion-duration-slow: 760ms;
+  --reveal-distance-sm: 10px;
+  --reveal-distance-md: 18px;
+  --reveal-distance-lg: 28px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  font-family: var(--font-body), sans-serif;
+}
+
+a,
+button {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top right, rgb(138 180 28 / 0.14), transparent 28%),
+    radial-gradient(circle at left center, rgb(74 94 26 / 0.08), transparent 24%);
+}
+
+[data-reveal] {
+  --reveal-delay: 0ms;
+  --reveal-duration: var(--motion-duration-base);
+  --reveal-ease: var(--motion-ease-standard);
+  --reveal-translate-x: 0px;
+  --reveal-translate-y: 0px;
+  --reveal-scale: 1;
+}
+
+[data-reveal][data-reveal-distance="sm"] {
+  --reveal-distance-value: var(--reveal-distance-sm);
+}
+
+[data-reveal][data-reveal-distance="md"] {
+  --reveal-distance-value: var(--reveal-distance-md);
+}
+
+[data-reveal][data-reveal-distance="lg"] {
+  --reveal-distance-value: var(--reveal-distance-lg);
+}
+
+[data-reveal][data-reveal-direction="up"] {
+  --reveal-translate-y: var(--reveal-distance-value);
+}
+
+[data-reveal][data-reveal-direction="down"] {
+  --reveal-translate-y: calc(var(--reveal-distance-value) * -1);
+}
+
+[data-reveal][data-reveal-direction="left"] {
+  --reveal-translate-x: var(--reveal-distance-value);
+}
+
+[data-reveal][data-reveal-direction="right"] {
+  --reveal-translate-x: calc(var(--reveal-distance-value) * -1);
+}
+
+[data-reveal][data-reveal-scale="true"] {
+  --reveal-scale: 0.975;
+}
+
+[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translate3d(var(--reveal-translate-x), var(--reveal-translate-y), 0)
+    scale(var(--reveal-scale));
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--reveal-delay),
+    transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay);
+  will-change: opacity, transform;
+}
+
+[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--reveal-delay),
+    transform var(--reveal-duration) var(--reveal-ease) var(--reveal-delay);
+}
+
+@keyframes shell-intro {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-intro {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-media-intro {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes intro-bloom {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.18;
+  }
+}
+
+.motion-intro-shell {
+  animation: shell-intro 560ms var(--motion-ease-standard) both;
+}
+
+.motion-intro-hero {
+  animation: hero-intro 680ms var(--motion-ease-standard) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-intro-hero-media {
+  animation: hero-media-intro 760ms var(--motion-ease-standard) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-intro-bloom {
+  animation: intro-bloom 900ms ease-out both;
+}
+
+.motion-stagger {
+  --reveal-delay: calc(var(--stagger-index, 0) * 100ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  button,
+  [data-reveal-state="hidden"],
+  [data-reveal-state="visible"],
+  .motion-intro-shell,
+  .motion-intro-hero,
+  .motion-intro-hero-media,
+  .motion-intro-bloom {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  [data-reveal-state="hidden"],
+  [data-reveal-state="visible"] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}

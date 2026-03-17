@@ -1,0 +1,25 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="900" fill="#F5F3EE"/>
+<rect width="1200" height="900" fill="url(#paint0_linear_2_2)"/>
+<circle cx="943" cy="164" r="194" fill="#8AB41C" fill-opacity="0.16"/>
+<circle cx="225" cy="735" r="225" fill="#4A5E1A" fill-opacity="0.08"/>
+<rect x="143" y="108" width="914" height="684" rx="44" fill="#FFFFFF" fill-opacity="0.72" stroke="#4A5E1A" stroke-opacity="0.12" stroke-width="2"/>
+<rect x="204" y="168" width="430" height="564" rx="34" fill="#1C1F14"/>
+<circle cx="419" cy="322" r="96" fill="#8AB41C"/>
+<path d="M296 472C296 410.144 346.144 360 408 360H430C491.856 360 542 410.144 542 472V608H296V472Z" fill="#F5F3EE"/>
+<rect x="692" y="232" width="224" height="64" rx="32" fill="#8AB41C" fill-opacity="0.14"/>
+<text x="738" y="273" fill="#4A5E1A" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="3">LIC #1127085</text>
+<path d="M698 364H964" stroke="#1C1F14" stroke-opacity="0.88" stroke-width="16" stroke-linecap="round"/>
+<path d="M698 422H906" stroke="#6B7355" stroke-opacity="0.88" stroke-width="12" stroke-linecap="round"/>
+<path d="M698 530H954" stroke="#1C1F14" stroke-opacity="0.88" stroke-width="16" stroke-linecap="round"/>
+<path d="M698 588H878" stroke="#6B7355" stroke-opacity="0.88" stroke-width="12" stroke-linecap="round"/>
+<path d="M698 676H920" stroke="#1C1F14" stroke-opacity="0.88" stroke-width="16" stroke-linecap="round"/>
+<text x="203" y="775" fill="#1C1F14" fill-opacity="0.9" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">STAN GORUN</text>
+<text x="203" y="815" fill="#6B7355" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">OWNER · GO-RUN ELECTRIC</text>
+<defs>
+<linearGradient id="paint0_linear_2_2" x1="113" y1="59" x2="1123" y2="922" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8AB41C" stop-opacity="0.09"/>
+<stop offset="1" stop-color="#F5F3EE" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
